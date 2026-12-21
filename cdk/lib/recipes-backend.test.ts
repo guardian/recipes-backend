@@ -61,6 +61,19 @@ describe('The RecipesBackend stack', () => {
 							Action: 's3:PutObject',
 							Resource: `arn:aws:s3:::${bucketName}/*`,
 						},
+						...(stage === 'CODE'
+							? [
+									{
+										Sid: 'AllowCodeDynamicShardRead',
+										Effect: 'Allow',
+										Action: 's3:GetObject',
+										Resource: [
+											`arn:aws:s3:::${bucketName}/dynamic/geo/v1/*`,
+											`arn:aws:s3:::${bucketName}/dynamic/personalised/v1/*`,
+										],
+									},
+								]
+							: []),
 					],
 				},
 			};

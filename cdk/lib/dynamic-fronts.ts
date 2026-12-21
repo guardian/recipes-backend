@@ -112,6 +112,19 @@ export class DynamicFronts extends Construct {
 							actions: ['s3:PutObject'],
 							resources: [`arn:aws:s3:::${searchTermExportBucketName}/*`],
 						}),
+						...(scope.stage === 'CODE'
+							? [
+									new PolicyStatement({
+										sid: 'AllowCodeDynamicShardRead',
+										effect: Effect.ALLOW,
+										actions: ['s3:GetObject'],
+										resources: [
+											`arn:aws:s3:::${searchTermExportBucketName}/dynamic/geo/v1/*`,
+											`arn:aws:s3:::${searchTermExportBucketName}/dynamic/personalised/v1/*`,
+										],
+									}),
+								]
+							: []),
 					],
 				}),
 			},
